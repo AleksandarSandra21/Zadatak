@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8" />
+<title>Selektori i stilovi</title>
+<style>
+  /* 1) Svi linkovi koji vode na Google domen(e) -> zeleno */
+  a[href*="google."] {
+    color: green;
+  }
+
+  /* 2) Link koji vodi na LINKgroup sajt -> crveno */
+  /* Pokriva najčešće varijante domena */
+  a[href*="link-group"],
+  a[href*="linkgroup"],
+  a[href*="link-group.eu"],
+  a[href*="linkgroup.rs"] {
+    color: red;
+  }
+
+  /* 3) Paragrafi unutar #second-div naizmenično: crvena (1.), plava (2.), crvena (3.)… 
+        => Paragraph 4 crvena, 5 plava, 6 crvena… */
+  #second-div p:nth-of-type(odd) { color: red; }
+  #second-div p:nth-of-type(even) { color: blue; }
+
+  /* 4) Na kraj Paragrafa 2 i 3 dodati " – NEW" žutom bojom (CSS ::after) */
+  #para2::after,
+  #para3::after {
+    content: " \2013 NEW"; /* en-dash + NEW */
+    color: yellow;
+    font-weight: 700;
+  }
+
+  /* 5) Na hover preko Paragrafa 10 -> italic */
+  #para10:hover { font-style: italic; }
+</style>
+</head>
+<body>
+
+  <h1>Primer stranice</h1>
+
+  <nav>
+    <a href="https://www.google.com/search?q=css">Google pretraga</a> |
+    <a href="https://maps.google.com">Google Maps</a> |
+    <a href="https://www.link-group.eu">LINKgroup</a> |
+    <a href="https://example.com">Običan link</a>
+  </nav>
+
+  <main>
+    <p id="para1">Paragraph 1</p>
+    <p id="para2">Paragraph 2</p>
+    <p id="para3">Paragraph 3</p>
+
+    <!-- second-div sadrži Paragraph 4, 5, 6 (naizmenične boje kreću od crvene) -->
+    <div id="second-div">
+      <p id="para4">Paragraph 4</p>
+      <p id="para5">Paragraph 5</p>
+      <p id="para6">Paragraph 6</p>
+      <!-- Dodaj još ako želiš: boje će se nastaviti naizmenično -->
+    </div>
+
+    <p id="para7">Paragraph 7</p>
+    <p id="para8">Paragraph 8</p>
+    <p id="para9">Paragraph 9</p>
+    <p id="para10">Paragraph 10 (pređi mišem preko mene)</p>
+  </main>
+
+</body>
+</html>
